@@ -62,6 +62,10 @@ localparam doub_bt SystemWatchdogSize = 'h00001000;
 // Hyperbus Config
 localparam doub_bt HyperBusBase = 'h20009000;
 localparam doub_bt HyperBusSize = 'h00001000;
+// IOMMU Config (disabled: no Spatz cluster)
+localparam bit     IOMMUEnable = 0;
+localparam doub_bt IOMMUBase = 'h2000A000;
+localparam doub_bt IOMMUSize = 'h00001000;
 /************************
  * RegBus Configuration *
  ***********************/
