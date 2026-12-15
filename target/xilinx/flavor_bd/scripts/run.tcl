@@ -85,6 +85,19 @@ open_run synth_1 -name synth_1
 
 # Instantiate ILA
 set DEBUG [llength [get_nets -hier -filter {MARK_DEBUG == 1}]]
+# The ILA with advanced trigger (4 comparators per probe) supports at most 256 probes
+set ila_max_probes 256
+if ($DEBUG) {
+  set probe_names {}
+  foreach net [get_nets -hier -filter {MARK_DEBUG == 1}] {
+    regsub {\[[0-9]*\]$} $net {} netName
+    dict set probe_names $netName 1
+  }
+  if {[dict size $probe_names] > $ila_max_probes} {
+    puts "WARNING: [dict size $probe_names] MARK_DEBUG probes exceed the ILA limit ($ila_max_probes), skipping ILA insertion."
+    set DEBUG 0
+  }
+}
 if ($DEBUG) {
   # Create core
   puts "Creating debug core..."

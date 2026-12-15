@@ -14,7 +14,7 @@ set file $::env(FILE)
 set offset $::env(OFFSET)
 set mcs_file image.mcs
 
-if {$::env(XILINX_BOARD) eq "vcu118"} {
+if {$::env(XILINX_BOARD) eq "vcu118" || $::env(XILINX_BOARD) eq "vcu1525"} {
   set hw_device [get_hw_devices xcvu9p_0]
   set hw_mem_device [lindex [get_cfgmem_parts {mt25qu01g-spi-x1_x2_x4}] 0]
 }

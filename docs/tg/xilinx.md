@@ -105,7 +105,7 @@ Generate the bitstream in `target/xilinx/out/` by running:
 
 ```bash
 make car-xil-all XILINX_FLAVOR=bd [VIVADO=version] [VIVADO_MODE={batch,gui}]
-[XILINX_BOARD={vcu128, vcu118}] [GEN_NO_HYPERBUS={0,1}] [GEN_EXT_JTAG={0,1}]
+[XILINX_BOARD={vcu128, vcu118, vcu1525}] [GEN_NO_HYPERBUS={0,1}] [GEN_EXT_JTAG={0,1}]
 [CARFIELD_CONFIG=carfield_l2dual_{safe,spatz}_periph]
 ```
 
@@ -114,7 +114,7 @@ See the argument list below:
 | Argument        | Relevance | Description                                                                                                                           |
 |---------------- |-----------|---------------------------------------------------------------------------------------------------------------------------------------|
 | VIVADO          | all       | Vivado command to use                                                                                                                 |
-| XILINX_BOARD    | all       | `vcu128` `vcu118`                                                                                                                              |
+| XILINX_BOARD    | all       | `vcu128` `vcu118` `vcu1525`                                                                                                                              |
 | GEN_NO_HYPERBUS | all       | `0` Use the hyperram controller inside `carfield.sv`<br>`1` Use the Xilinx DDR controller                                             |
 | GEN_EXT_JTAG    | all    | `0` Connect the JTAG debugger to the board's JTAG (see [vcu128](#xilinx-vcu128)) <br>`1` Connect the JTAG debugger to an external JTAG chain |
 | CARFIELD_CONFIG | all       | Select the Carfield configuration to implement. See below for supported configs.                                                      |

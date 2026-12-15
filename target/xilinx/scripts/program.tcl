@@ -14,7 +14,7 @@ open_hw_target [get_hw_targets]
 if {$::env(XILINX_BOARD) eq "genesys2"} {
   set hw_device [get_hw_devices xc7k325t_0]
 }
-if {$::env(XILINX_BOARD) eq "vcu118"} {
+if {$::env(XILINX_BOARD) eq "vcu118" || $::env(XILINX_BOARD) eq "vcu1525"} {
   set hw_device [get_hw_devices xcvu9p_0]
 }
 if {$::env(XILINX_BOARD) eq "vcu128"} {
