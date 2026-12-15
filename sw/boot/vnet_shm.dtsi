@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: SHL-0.51
+// Config block of the virtio-net transport (sw/vnet-shm-driver). One page of DRAM kept out of the
+// linear map; the PC backend reaches it at BAR0 offset 0xb0000000. Include after carfield.dtsi:
+//   /include/ "vnet_shm.dtsi"
+
+/ {
+  reserved-memory {
+    #address-cells = <2>;
+    #size-cells = <2>;
+    ranges;
+    vnet_shm_mem: vnet@b0000000 {
+      reg = <0x0 0xb0000000 0x0 0x1000>;
+      no-map;
+    };
+  };
+
+  vnet-shm@b0000000 {
+    compatible = "hero,vnet-shm";
+    reg = <0x0 0xb0000000 0x0 0x1000>;
+    memory-region = <&vnet_shm_mem>;
+  };
+};
