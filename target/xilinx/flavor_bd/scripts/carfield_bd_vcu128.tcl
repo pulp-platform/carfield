@@ -125,7 +125,7 @@ set bCheckIPs 1
 if { $bCheckIPs == 1 } {
    set list_check_ips "\ 
 xilinx.com:ip:axi_dma:7.1\
-xilinx.com:ip:axi_ethernet:7.2\
+xilinx.com:ip:axi_ethernet:8.0\
 ethz.ch:user:carfield_xilinx_ip:1.0\
 xilinx.com:ip:clk_wiz:6.0\
 xilinx.com:ip:xlconcat:2.1\
@@ -135,7 +135,7 @@ xilinx.com:ip:proc_sys_reset:5.0\
 xilinx.com:ip:util_ds_buf:2.2\
 xilinx.com:ip:vio:3.0\
 xilinx.com:ip:smartconnect:1.0\
-xilinx.com:ip:xdma:4.1\
+xilinx.com:ip:xdma:4.2\
 "
 
    set list_ips_missing ""
@@ -251,7 +251,7 @@ proc create_root_design { parentCell } {
 
 
   # Create instance: axi_ethernet_0, and set properties
-  set axi_ethernet_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:axi_ethernet:7.2 axi_ethernet_0 ]
+  set axi_ethernet_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:axi_ethernet:8.0 axi_ethernet_0 ]
   set_property -dict [list \
     CONFIG.DIFFCLK_BOARD_INTERFACE {sgmii_phyclk} \
     CONFIG.ETHERNET_BOARD_INTERFACE {sgmii_lvds} \
@@ -471,7 +471,7 @@ proc create_root_design { parentCell } {
 
 
   # Create instance: xdma_0, and set properties
-  set xdma_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xdma:4.1 xdma_0 ]
+  set xdma_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xdma:4.2 xdma_0 ]
   set_property -dict [list \
     CONFIG.PCIE_BOARD_INTERFACE {pci_express_x4} \
     CONFIG.PF0_DEVICE_ID_mqdma {9014} \

@@ -40,6 +40,9 @@ $(CAR_XIL_DIR)/flavor_bd/scripts/add_includes.tcl:
 	grep -v -P "lowrisc_ip/ip/prim/rtl" $@.bak > $@
     # Override system verilog files
 	$(CAR_XIL_DIR)/scripts/overrides.sh $@
+# Vivado (2025.2) copies each IP source directory to its own ipshared folder, which breaks
+# softex's `include "../softex_macros.svh"`: resolve it through the include path instead.
+	echo 'set_property include_dirs [concat [get_property include_dirs [current_fileset]] [list $(shell $(BENDER) path softex)/rtl/accumulator]] [current_fileset]' >> $@
 	echo "" >> $@
 
 # Build block design bitstream

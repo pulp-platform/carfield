@@ -15,3 +15,4 @@ $(CAR_XIL_DIR)/xilinx_ips/carfield_ip/tcl/add_sources.tcl: Bender.yml
 	mv $@ $@.bak
 # Remove ibex's vendored prim includes as they conflict with opentitan's vendored prim includes
 	grep -v -P "lowrisc_ip/ip/prim/rtl" $@.bak > $@
+	$(CAR_XIL_DIR)/scripts/overrides.sh $@
